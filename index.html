@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, Shiroi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Bộ hình SVG dùng lại nhiều lần (thay cho các ảnh png cũ) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <g id="i-tree" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round">
+            <rect x="42" y="98" width="16" height="18" fill="#9a5b34"/>
+            <polygon points="50,14 64,42 56,42 73,68 63,68 88,98 12,98 37,68 27,68 44,42 36,42" fill="#2f9e5f"/>
+            <polygon points="50,0 54,9 63,10 56,16 58,25 50,20 42,25 44,16 37,10 46,9" fill="#ffcf5a" stroke-width="2"/>
+            <circle class="tw" cx="50" cy="46" r="4" fill="#ffcf5a" stroke-width="2"/><circle class="tw" cx="40" cy="76" r="4.5" fill="#e8454a" stroke-width="2"/>
+            <circle class="tw" cx="62" cy="80" r="4.5" fill="#ffcf5a" stroke-width="2"/><circle class="tw" cx="28" cy="92" r="4" fill="#e8454a" stroke-width="2"/>
+            <circle class="tw" cx="73" cy="92" r="4" fill="#e8454a" stroke-width="2"/><circle class="tw" cx="52" cy="64" r="4" fill="#e8454a" stroke-width="2"/>
+        </g>
+        <g id="i-hat" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round">
+            <path d="M12 62C20 22 52 8 82 22c-6 12-4 26 4 40z" fill="#e8454a"/>
+            <rect x="4" y="56" width="92" height="18" rx="9" fill="#fff"/><circle cx="86" cy="22" r="10" fill="#fff"/>
+        </g>
+        <g id="i-bauble" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round">
+            <path d="M20 0v24" fill="none"/><rect x="15" y="24" width="10" height="8" fill="#ffcf5a"/>
+            <circle cx="20" cy="54" r="21" fill="#e8454a"/><path d="M9 46q4-10 13-11" stroke="#fff" fill="none"/>
+        </g>
+        <g id="i-flake" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></g>
+        <g id="i-heart" stroke="#2b2b2b" stroke-width="1.6" fill="#ff4d5a"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></g>
+        <g id="i-gift" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round">
+            <rect x="6" y="26" width="48" height="30" fill="#e8454a"/><rect x="3" y="18" width="54" height="10" fill="#c83038"/>
+            <rect x="26" y="18" width="8" height="38" fill="#ffcf5a"/><path d="M30 18C16 2 6 14 30 18C54 14 44 2 30 18z" fill="#ffcf5a"/>
+        </g>
+        <g id="i-snowman" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round">
+            <circle cx="35" cy="74" r="23" fill="#fff"/><circle cx="35" cy="40" r="16" fill="#fff"/>
+            <rect x="23" y="12" width="24" height="14" fill="#333"/><rect x="17" y="24" width="36" height="5" rx="2" fill="#333"/>
+            <path d="M35 42l15 3-15 3z" fill="#ff8a3d" stroke-width="2"/><rect x="19" y="54" width="32" height="8" rx="4" fill="#e8454a"/>
+            <circle cx="29" cy="37" r="1.5" fill="#333"/><circle cx="41" cy="37" r="1.5" fill="#333"/><circle cx="35" cy="73" r="2" fill="#333"/><circle cx="35" cy="84" r="2" fill="#333"/>
+        </g>
+        <g id="i-wreath" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round">
+            <circle cx="50" cy="50" r="34" fill="none" stroke-width="22"/><circle cx="50" cy="50" r="34" fill="none" stroke="#2f9e5f" stroke-width="16"/>
+            <circle cx="50" cy="16" r="4.5" fill="#e8454a" stroke-width="2"/><circle cx="84" cy="50" r="4.5" fill="#e8454a" stroke-width="2"/><circle cx="16" cy="50" r="4.5" fill="#e8454a" stroke-width="2"/>
+            <circle cx="26" cy="26" r="4.5" fill="#e8454a" stroke-width="2"/><circle cx="74" cy="26" r="4.5" fill="#e8454a" stroke-width="2"/>
+            <path d="M50 84l-15-9v20zM50 84l15-9v20z" fill="#e8454a"/><circle cx="50" cy="84" r="5" fill="#ffcf5a" stroke-width="2"/>
+        </g>
+        <g id="i-garland" stroke="#2b2b2b" stroke-width="3">
+            <path d="M0 0Q87 90 175 20Q262 -50 350 50" fill="none" stroke-width="15"/><path d="M0 0Q87 90 175 20Q262 -50 350 50" fill="none" stroke="#2f9e5f" stroke-width="9"/>
+            <circle class="tw" cx="44" cy="35" r="7" fill="#e8454a"/><circle class="tw" cx="87" cy="50" r="7" fill="#ffcf5a"/><circle class="tw" cx="115" cy="45" r="7" fill="#e8454a"/>
+            <circle class="tw" cx="218" cy="-4" r="7" fill="#ffcf5a"/><circle class="tw" cx="262" cy="-8" r="7" fill="#e8454a"/><circle class="tw" cx="306" cy="11" r="7" fill="#ffcf5a"/>
+        </g>
+    </defs></svg>
+
+    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+    <div class="ctrl">
+        <button id="snowBtn" type="button" title="Tạm dừng / bật tuyết" aria-label="Tạm dừng hoặc bật tuyết"><i class="fa-solid fa-snowflake"></i></button>
+        <button id="musicBtn" type="button" class="off" title="Bật / tắt nhạc" aria-label="Bật hoặc tắt nhạc"><i class="fa-solid fa-music"></i></button>
+    </div>
+    <audio id="bgm" src="./music/christmas.mp3" loop autoplay></audio>
+
+    <div id="wrapper">
+        <div class="flag__birthday">
+            <svg class="flag__left" width="350" viewBox="0 -20 350 120"><use href="#i-garland"/></svg>
+			<div class="image">
+                        <img src="./images/padoru1.gif" alt="Shiroi" style="width: 100px; height: 100px; margin-top:20px">
+                    </div>
+            <svg class="flag__right" width="350" viewBox="0 -20 350 120"><use href="#i-garland"/></svg>
+        </div>
+        <div class="content">
+            <div class="left">
+                <div class="title">
+                    <h1 class="happy">
+                        <span style="--t: 0.20s;">M</span>
+                        <span style="--t: 0.30s;">e</span>
+                        <span style="--t: 0.40s;">r</span>
+                        <span style="--t: 0.50s;">r</span>
+                        <span style="--t: 0.60s;">
+                            y
+                            <div class="hat">
+                                <svg width="120" viewBox="0 0 100 80"><use href="#i-hat"/></svg>
+                            </div>
+                        </span>
+                    </h1>
+                    <h1 class="birthday">
+                        <span style="--t: 0.70s;">C</span>
+                        <span style="--t: 0.80s;">h</span>
+                        <span style="--t: 0.90s;">r</span>
+                        <span style="--t: 1.00s;">i</span>
+                        <span style="--t: 1.10s;">s</span>
+                        <span style="--t: 1.20s;">t</span>
+                        <span style="--t: 1.30s;">m</span>
+                        <span style="--t: 1.40s;">a</span>
+                        <span style="--t: 1.50s;">s</span>
+                    </h1>
+                </div>
+                <div class="date__of__birth">
+                    <span></span>
+                </div>
+                <p class="hello"><b>Một mùa giáng sinh tuyệt vời nha chị Shiroi >.< </b>Có những món quà được gói bằng giấy và ruy băng. Còn món quà này được gói bằng vài dòng chữ, một chút biết ơn và thật nhiều lời chúc tốt lành dành riêng cho chị.</p>
+				<div class="image">
+                        <img src="./images/mewmew.gif" alt="Shiroi" style="width: 100px; height: auto;">
+                    </div>
+                <div class="btn">
+                    <button id="btn__letter">
+                        Đọc thư em ở đây nè!
+                        <i class="fa-solid fa-gift"></i>
+                    </button>
+                </div>
+                <a class="more" href="#wishes">From crisama with luv ♥ <i class="fa-solid fa-angles-down"></i></a>
+            </div>
+            <div class="right">
+                <div class="box__account">
+                    <div class="image">
+                        <img src="./images/shiroi.jpg" alt="Shiroi">
+                    </div>
+                    <div class="name">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Shiroi</span>
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="balloon_one">
+                        <svg width="62" viewBox="0 0 40 90"><use href="#i-bauble"/></svg>
+                    </div>
+                    <div class="balloon_two">
+                        <svg width="62" viewBox="0 0 40 90"><use href="#i-bauble"/></svg>
+                    </div>
+                </div>
+                <div class="cricle">
+                    <div class="text__cricle">
+                        <span style="--i: 1;">m</span>
+                        <span style="--i: 2;">e</span>
+                        <span style="--i: 3;">r</span>
+                        <span style="--i: 4;">r</span>
+                        <span style="--i: 5;">y</span>
+                        <span style="--i: 6;">-</span>
+                        <span style="--i: 7;">c</span>
+                        <span style="--i: 8;">h</span>
+                        <span style="--i: 9;">r</span>
+                        <span style="--i: 10;">i</span>
+                        <span style="--i: 11;">s</span>
+                        <span style="--i: 12;">t</span>
+                        <span style="--i: 13;">m</span>
+                        <span style="--i: 14;">a</span>
+                        <span style="--i: 15;">s</span>
+                        <span style="--i: 16;">-</span>
+                    </div>
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <span class="day"></span>
+                <span class="month"></span>
+            </div>
+        </div>
+        <div class="decorate_star star1" style="--t: 2.20s;"></div>
+        <div class="decorate_star star2" style="--t: 2.40s;"></div>
+        <div class="decorate_star star3" style="--t: 2.60s;"></div>
+        <div class="decorate_star star4" style="--t: 2.80s;"></div>
+        <div class="decorate_star star5" style="--t: 3.00s;"></div>
+        <div class="decorate_flower--one" style="--t: 2.20s;"><svg width="24" viewBox="0 0 24 24"><use href="#i-flake"/></svg></div>
+        <div class="decorate_flower--two" style="--t: 2.50s;"><svg width="24" viewBox="0 0 24 24"><use href="#i-flake"/></svg></div>
+        <div class="decorate_flower--three" style="--t: 2.80s;"><svg width="24" viewBox="0 0 24 24"><use href="#i-flake"/></svg></div>
+        <div class="decorate_bottom">
+            <svg width="170" viewBox="0 0 100 130"><use href="#i-tree"/></svg>
+        </div>
+        <div class="smiley__icon">
+            <svg width="80" viewBox="0 0 70 100"><use href="#i-snowman"/></svg>
+        </div>
+
+        <div class="box__letter">
+            <div class="letter__border">
+                <div class="letter">
+                    <div class="title__letter">
+                    </div>
+                    <div class="content__letter">
+                        <div class="left">
+                            <img id="heart__letter" src="./images/wreath.png" alt="" onerror="this.style.visibility='hidden'">
+                            <svg class="heart heart_1" style="--t: 0.2s" width="20" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
+                            <svg class="heart heart_2" style="--t: 0.4s" width="20" viewBox="0 0 24 24"><use href="#i-flake"/></svg>
+                            <svg class="heart heart_3" style="--t: 0.6s" width="20" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
+                            <svg class="heart heart_4" style="--t: 0.8s" width="20" viewBox="0 0 24 24"><use href="#i-flake"/></svg>
+                        </div>
+                        <div class="right">
+                            <div class="love__img">
+                                <svg viewBox="0 0 60 60"><use href="#i-gift"/></svg>
+                            </div>
+                            <div class="text__letter">
+                                 <p></p>
+                            </div>
+                            <svg id="mewmew" viewBox="0 0 70 100"><use href="#i-snowman"/></svg>
+                        </div>
+                    </div>
+                    <div class="hint">chạm vào thư để nó chạy hết nha chị!</div>
+                </div>
+                <div class="close">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+	<div class="image" id="doro">
+                        <img src="./images/doro.gif" alt="Shiroi" style="width: 200px; height: auto;">
+                    </div>
+    <section class="wishes" id="wishes">
+        <div class="k"><i class="fa-solid fa-star"></i> A few things I wish for you </div>
+        <h2>Mong chị có một mùa lễ đủ đầy những điều nhỏ xinh.</h2>
+		
+		<div class="image">
+                        <img src="./images/smiley_icon.jpg" alt="Shiroi" style="width: 250px; height: auto; margin-top: 25px" >
+                    </div>
+        <div class="wish-grid">
+            <article class="wish-card"><div class="ic"><i class="fa-solid fa-snowflake"></i></div><h3>Những ngày bình yên</h3><p>Mong chị có những khoảng nghỉ thật sự, không phải lo nghĩ hay cảm thấy mình cần làm thêm điều gì.</p></article>
+            <article class="wish-card"><div class="ic"><i class="fa-solid fa-heart"></i></div><h3>Những người chân thành</h3><p>Mong quanh chị luôn có người sẵn lòng lắng nghe, sẻ chia và trân trọng cả những lúc chị không ổn.</p></article>
+            <article class="wish-card"><div class="ic"><i class="fa-solid fa-star"></i></div><h3>Những điều đáng mong chờ</h3><p>Mong năm mới mở ra nhiều cơ hội tốt, để chị có thêm trải nghiệm đẹp và tự hào về chính mình.</p></article>
+        </div>
+    </section>
+<section class="gifts" id="gifts">
+    <div class="k"><i class="fa-solid fa-gift"></i> Một món quà nhỏ nữa</div>
+    <h2>Chị thử chọn một hộp quà xem sao?</h2>
+    <p class="gifts__hint">Bấm vào một hộp quà bắc kỳ nha — bên trong là túi mù!</p>
+    <div class="gift-row">
+        <button class="gift-box" type="button" style="--d:0s" aria-label="Hộp quà số 1"><svg viewBox="0 0 60 60"><use href="#i-gift"/></svg></button>
+        <button class="gift-box" type="button" style="--d:-.9s" aria-label="Hộp quà số 2"><svg viewBox="0 0 60 60"><use href="#i-gift"/></svg></button>
+        <button class="gift-box" type="button" style="--d:-1.7s" aria-label="Hộp quà số 3"><svg viewBox="0 0 60 60"><use href="#i-gift"/></svg></button>
+    </div>
+    <div class="gift-msg" id="giftMsg" role="status" aria-live="polite">Gacha timeeeee…</div>
+</section>
+    <section class="closing">
+        <img src="./images/wreath.png" alt="" width="90" onerror="this.style.display='none'">
+        <h2>Merry Christmas Shiroi-neechan !!!</h2>
+		<div class="image">
+                        <img src="./images/aha.jpg" alt="Shiroi" style="width: 250px; height: auto; margin-top: 25px; margin-bottom: 30px" >
+                    </div>
+        <p>Chúc chị một mùa Giáng Sinh ấm áp, nhiều niềm vui<br>và một năm mới thật nhiều điều tốt lành.</p>
+        <a href="#wrapper">#LoveNoelWithShiroi</a>
+    </section>
+    <footer class="footer"><span>Miphi Shiroi · Christmas 2026</span><span>From crisama with luv, from one of your Lil Devils</span></footer>
+</body>
+<script>
+    let datetxt = "25/12/2026";
+    let datatxtletter = "Hello chị iu, lại là Cris vuavenhi đây.\n\n Noel năm nay, em muốn gửi chị một lời chúc giản dị nhưng thật lòng. Em nghĩ người thường dành nhiều tâm sức để chuẩn bị niềm vui cho người khác đôi khi lại dễ quên dành cho mình một khoảng thời gian để nghỉ ngơi. Vì vậy, điều đầu tiên em mong là chị sẽ có một mùa lễ thật nhẹ nhàng — không phải tất bật lo liệu mọi thứ, mà có thể thảnh thơi tận hưởng những điều chị thích.\n\nCảm ơn chị vì đã chăm chút cho server và cho những hoạt động mà mọi người cùng tham gia. Có thể với chị, đó là những việc cần làm để cộng đồng vận hành tốt hơn; nhưng với những người tham gia, đó lại là những dịp để mong chờ, để góp vui và có thêm câu chuyện đáng nhớ. Những công sức phía sau ấy xứng đáng được ghi nhận, kể cả những phần không phải lúc nào mọi người cũng nhìn thấy.\n\nEm chúc chị luôn có đủ sức khỏe và sự kiên nhẫn cho những điều mình theo đuổi, nhưng cũng đủ thoải mái để biết khi nào nên tạm gác công việc lại. Mong chị gặp được nhiều người chân thành, nhận về sự quan tâm đúng lúc, và có thật nhiều niềm vui không cần phải cố gắng mới có được.\n\nChúc những dự định của chị trong năm mới dần thành hình, những điều chưa như ý rồi cũng sẽ tìm được cách giải quyết. Và trong những ngày bận rộn nhất, mong chị vẫn có thể dành một chút thời gian cho bản thân — ăn một món ngon, xem một bộ phim thích, hay đơn giản là ngủ một giấc thật sâu.\n\nMerry Christmas, Shiroi. Cảm ơn chị vì đã tạo nên những dịp để mọi người cùng vui. Mong mùa Giáng Sinh này sẽ đối xử với chị thật dịu dàng, theo đúng cách chị vẫn luôn xứng đáng được nhận.\n\nFrom Cris with luv ♡";
+    let titleLetter = "Chị iu Shiroi ơiiiiii,";
+    let charArrDate = datetxt.split('');
+    let charArrDateLetter = datatxtletter.split('');
+    let charArrTitle = titleLetter.split('');
+    let currentIndex = 0;
+    let currentIndexLetter = 0;
+    let currentIndexTitle = 0;
+    let date__of__birth = document.querySelector(".date__of__birth span");
+    let text__letter = document.querySelector(".text__letter p");
+    setTimeout(function(){
+        timeDatetxt = setInterval(function(){
+            if(currentIndex < charArrDate.length){
+                date__of__birth.textContent += charArrDate[currentIndex];
+                currentIndex++;
+            }
+            else{
+                let i = document.createElement("i");
+                i.className = "fa-solid fa-star"
+                document.querySelector(".date__of__birth").prepend(i)
+                document.querySelector(".date__of__birth").appendChild(i.cloneNode(true))
+                clearInterval(timeDatetxt)
+            }
+        },100)
+    },3000)
+
+    var intervalContent;
+    var intervalTitle;
+    $("#btn__letter").on("click", function(){
+        $(".box__letter").slideDown()
+        setTimeout(function(){
+            $(".letter__border").slideDown();
+        },1000)
+        setTimeout(function(){
+            intervalTitle = setInterval(function(){
+                if(currentIndexTitle < charArrTitle.length){
+                    document.querySelector(".title__letter").textContent += charArrTitle[currentIndexTitle];
+                    let i = document.createElement("i");
+                    i.className = "fa-solid fa-heart"
+                    document.querySelector(".title__letter").appendChild(i)
+                    currentIndexTitle++;
+                }
+                else{
+                    clearInterval(intervalTitle)
+                }
+            },100)
+        },2000)
+        setTimeout(function(){
+            document.querySelector("#heart__letter").classList.add("animationOp");
+            document.querySelector(".love__img").classList.add("animationOp");
+            document.querySelector("#mewmew").classList.add("animationOp");
+        },2800)
+        setTimeout(function(){
+            document.querySelectorAll(".heart").forEach((item)=>{
+                item.classList.add("animation")
+            })
+        },3500)
+        setTimeout(function(){
+            intervalContent = setInterval(function(){
+                if(currentIndexLetter < charArrDateLetter.length){
+                    text__letter.textContent += charArrDateLetter[currentIndexLetter];
+                    currentIndexLetter++;
+                    text__letter.parentElement.scrollTop = text__letter.parentElement.scrollHeight;
+                }
+                else{
+                    clearInterval(intervalContent)
+                }
+            },22)
+        },4000)
+    })
+
+    document.querySelector(".text__letter").addEventListener("click", function(){
+        clearInterval(intervalContent)
+        text__letter.textContent = datatxtletter;
+        currentIndexLetter = charArrDateLetter.length
+    })
+    $(".close").on("click", function(){
+        clearInterval(intervalContent)
+        clearInterval(intervalTitle)
+        document.querySelector(".title__letter").textContent = "";
+        text__letter.textContent = "";
+        currentIndexLetter = 0
+        currentIndexTitle = 0
+        document.querySelector("#heart__letter").classList.remove("animationOp");
+        document.querySelector(".love__img").classList.remove("animationOp");
+        document.querySelector("#mewmew").classList.remove("animationOp");
+        document.querySelectorAll(".heart").forEach((item)=>{
+                item.classList.remove("animation")
+            })
+        $(".box__letter").slideUp();
+        $(".letter__border").slideUp();
+    })
+
+
+    //mobile
+
+    function mobile(){
+        const app = {
+            timeout: function(txt, dom){
+                let currentIndex = 0;
+                let charArr = txt.split('')
+                intervalMobile = setInterval(function(){
+                    if(currentIndex < charArr.length){
+                        dom.textContent += charArr[currentIndex];
+                        currentIndex++;
+                    }
+                    else{
+                        clearInterval(intervalMobile)
+                    }
+                },200)
+            }
+        }
+        return app
+    }
+    const fcMobile = mobile()
+    if(window.innerWidth < 768){
+        setTimeout(()=>{
+            fcMobile.timeout("25", document.querySelector(".day"))
+        },1500)
+        setTimeout(()=>{
+            fcMobile.timeout("12", document.querySelector(".month"))
+        },2200)
+    }
+
+
+    const snowLayer = document.getElementById("snowLayer");
+    {
+        for(let i = 0; i < 55; i++){
+            const f = document.createElement("i");
+            f.className = "snowflake" + (i % 7 === 0 ? " big" : "");
+            if(i % 7 === 0) f.textContent = "❄";
+            f.style.cssText = `--x:${Math.random()*100}vw;--s:${2+Math.random()*4}px;--o:${(.4+Math.random()*.5).toFixed(2)};--d:${9+Math.random()*12}s;--delay:${-Math.random()*20}s;--drift:${-40+Math.random()*80}px`;
+            snowLayer.appendChild(f);
+        }
+    }
+    const snowBtn = document.getElementById("snowBtn");
+    snowBtn.addEventListener("click", function(){
+        snowBtn.classList.toggle("off", snowLayer.classList.toggle("paused"));
+    })
+
+
+    const bgm = document.getElementById("bgm");
+    const musicBtn = document.getElementById("musicBtn");
+    musicBtn.addEventListener("click", function(){
+        if(bgm.paused){
+            bgm.volume = 0.5;
+            bgm.play().then(()=>{ musicBtn.classList.add("on"); musicBtn.classList.remove("off") })
+                .catch(()=>{ musicBtn.title = "Không phát được nhạc, hãy kiểm tra file music/christmas.mp3" })
+        }
+        else{
+            bgm.pause();
+            musicBtn.classList.remove("on");
+            musicBtn.classList.add("off");
+        }
+    })
+
+    function startMusic(){
+        bgm.volume = 0.5;
+        return bgm.play().then(()=>{ musicBtn.classList.add("on"); musicBtn.classList.remove("off") })
+    }
+    const unlockEvents = ["pointerdown","keydown","touchstart","wheel"];
+    function unlockMusic(e){
+        if(e.target.closest && e.target.closest("#musicBtn")) return;
+        startMusic().then(()=>unlockEvents.forEach(ev=>document.removeEventListener(ev, unlockMusic))).catch(()=>{})
+    }
+    startMusic().catch(()=>{ unlockEvents.forEach(ev=>document.addEventListener(ev, unlockMusic)) })
+	
+
+const giftMsgs = [
+    "🎟️ Vé miễn deadline – Legendary: Chúc mừng chị nhận được một chiếc vé miễn làm việc trong 24 giờ! Không deadline, không công việc, không trách nhiệm. Ai tìm thì cứ bảo chị đang đi nghỉ dưỡng ở nhà Cris nhé =)))",
+
+    "☕ Winter Cozy Kit – Rare: Chị nhận được combo sinh tồn mùa đông gồm chocolate nóng, chăn mềm và nhạc Giáng sinh. Lưu ý: Bao gồm người pha chế luôn AKA Cris :)), chị tự tưởng tượng nha! ♡",
+
+    "🍀 Bùa may mắn 2027 – Epic: Tăng 999 điểm may mắn, giảm 99% khả năng gặp deadline dí. Tác dụng phụ: Có thể khiến chị liên tục gặp những chuyện dễ thương không rõ nguyên nhân >.< ",
+
+    "🎮 Thẻ AFK cuộc đời – Rare: Cho phép chị tạm thời AFK khỏi mọi drama, áp lực và những câu hỏi khó trả lời trong 24 giờ. Không ai được ping, kể cả Santa! =)))",
+
+    "🐻 Gấu bông vô hình – Common: Một chiếc ôm miễn phí đã được gửi đến chị. Tuy không nhìn thấy, không sờ được, nhưng nếu chị thấy ấm áp thì chắc là nó đang hoạt động tốt rồi đó ♡",
+
+    "🍰 Voucher ăn ngon – Epic: Chị nhận được một chiếc voucher ăn món mình thích. Điều khoản đặc biệt: Calo hôm nay được tính là không tồn tại, ăn ngon miệng và không được tự trách mình nha!",
+
+    "👑 Shiroi's Ultimate Privilege – Legendary: Chị vừa mở khóa đặc quyền tối cao: được chiều chuộng trong một ngày. Mọi yêu cầu hợp lý đều được ưu tiên, yêu cầu không hợp lý xin phép chuyển lên cấp admin xử lý =)))",
+
+    "🧦 Tất Noel thần kỳ – Rare: Chiếc tất này có khả năng chứa đầy những điều may mắn nhỏ nhặt. Mỗi lần chị gặp chuyện vui, hãy tưởng tượng nó vừa tự động nhét thêm một món quà vào tất nhé!",
+
+    "🎅 Santa's Secret Delivery – Secret: Santa vừa giao một món quà bí mật đến tận nơi. Nhưng ông ấy quên ghi tên người gửi, nên chị cứ nhận đại đi. Biết đâu người gửi đang ngồi đâu đó cười khúc khích =)))",
+
+    "💎 Hộp quà Legendary – Mythic: Chị nhận được một năm mới với thật nhiều sức khỏe, bình an, những người chân thành và những ngày vui đến bất ngờ. Phần thưởng này không thể đổi trả, nhưng có thể sử dụng mỗi ngày nha! ♡",
+
+    "🛌 Thẻ ngủ nướng VIP – Epic: Chị được phép ngủ thêm 3 tiếng mà không bị bất kỳ ai phán xét. Nếu vẫn thấy có lỗi thì xin nhắc: đây là phần thưởng event, đã được Shiroi's Santa phê duyệt =)))",
+
+    "🪄 Phép thuật dọn dẹp – Rare: Chỉ cần vẫy đũa phép một cái, mọi việc lặt vặt sẽ tự biến mất. Đáng tiếc phép thuật chỉ hoạt động trong trí tưởng tượng, nhưng ít nhất chị có thể tưởng tượng một căn phòng sạch bong nha!",
+
+    "🎁 Đệ quy vô hạn – Secret: Chị mở hộp ra và thấy... một chiếc hộp khác. Mở tiếp thì lại có hộp khác nữa. Chúc mừng chị đã nhận được món quà có khả năng kéo dài đến hết Giáng sinh =)))",
+	
+	"🎁 Bigbig Prize - ULTRA SUPER ULTIMATE WORLD CLASS: Quay trúng cái này thì làm ny Cris :cut:",
+	
+	"chị có biết từ nhớ là động từ hay tính từ không? là tính từ đó !!! tính từ lúc nghĩ đến chị",
+	
+	"Chúc mừng chị vì vừa lệch rate 50/50 :cut:"
+];
+
+const giftMsgEl = document.getElementById("giftMsg");
+document.querySelectorAll(".gift-box").forEach((box)=>{
+    box.addEventListener("click", function(){
+        document.querySelectorAll(".gift-box").forEach((b)=>b.classList.remove("picked"));
+        box.classList.add("picked");
+        giftMsgEl.textContent = giftMsgs[Math.floor(Math.random()*giftMsgs.length)];
+        giftMsgEl.classList.remove("show");
+        void giftMsgEl.offsetWidth;
+        giftMsgEl.classList.add("show");
+    })
+})
+</script>
+</html>
